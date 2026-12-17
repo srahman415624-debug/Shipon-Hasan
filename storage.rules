@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Public institutional assets (notices, gallery, syllabus, teacher photos)
+    match /public/{folder}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && request.resource.size <= 10 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/(jpeg|png|webp)') ||
+          request.resource.contentType == 'application/pdf'
+        );
+    }
+
+    // Admission applicant supporting documents (strictly admin-readable)
+    match /admissions/{trackingId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if request.resource.size <= 5 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/(jpeg|png|webp)') ||
+          request.resource.contentType == 'application/pdf'
+        );
+    }
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account authorized to manage school records and content.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "addedBy", "createdAt", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official bilingual notice board announcement with optional PDF attachment.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "category": { "type": "string", "enum": ["general", "academic", "exam", "admission", "event", "urgent"] },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 8000 },
+        "descriptionBn": { "type": "string", "minLength": 2, "maxLength": 8000 },
+        "publishedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "isPublished": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleBn", "category", "descriptionEn", "descriptionBn", "publishedDate", "isPublished", "authorUid", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty or administrative staff directory entry.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "designationEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "designationBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "departmentEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "departmentBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "qualificationEn": { "type": "string", "maxLength": 300 },
+        "qualificationBn": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "officeEmail": { "type": "string", "maxLength": 160 },
+        "displayOrder": { "type": "number" },
+        "isLeadership": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameBn", "designationEn", "designationBn", "departmentEn", "departmentBn", "displayOrder", "isLeadership", "isActive", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Private student enrollment record restricted strictly to administrators.",
+      "type": "object",
+      "properties": {
+        "studentIdCode": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "guardianName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "guardianPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 400 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentIdCode", "rollNumber", "nameEn", "nameBn", "className", "academicYear", "guardianName", "guardianPhone", "isActive", "createdAt", "updatedAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Online admission submission containing applicant and guardian PII (admin-readable only).",
+      "type": "object",
+      "properties": {
+        "trackingNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "applicantNameEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "applicantNameBn": { "type": "string", "maxLength": 160 },
+        "dateOfBirth": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "targetClass": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "academicGroup": { "type": "string", "enum": ["general", "science", "humanities", "business_studies"] },
+        "guardianName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "guardianRelation": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "guardianPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "guardianEmail": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "previousSchool": { "type": "string", "maxLength": 200 },
+        "documentUrl": { "type": "string", "maxLength": 1000 },
+        "documentName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "under_review", "approved", "rejected"] },
+        "adminRemarks": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingNumber", "applicantNameEn", "dateOfBirth", "gender", "targetClass", "academicGroup", "guardianName", "guardianRelation", "guardianPhone", "address", "status", "createdAt", "updatedAt"]
+    },
+    "ApplicationTracking": {
+      "title": "ApplicationTracking",
+      "description": "Public non-PII status projection keyed by tracking number.",
+      "type": "object",
+      "properties": {
+        "trackingNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "targetClass": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["pending", "under_review", "approved", "rejected"] },
+        "adminRemarks": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingNumber", "targetClass", "status", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Official exam result record managed by administrators.",
+      "type": "object",
+      "properties": {
+        "studentIdCode": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentNameEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "studentNameBn": { "type": "string", "maxLength": 160 },
+        "examName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "gpa": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["pass", "fail", "withheld"] },
+        "subjectsSummary": { "type": "string", "maxLength": 2000 },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "isPublished": { "type": "boolean" },
+        "lookupKey": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentIdCode", "rollNumber", "studentNameEn", "examName", "className", "academicYear", "gpa", "grade", "status", "isPublished", "lookupKey", "createdAt", "updatedAt"]
+    },
+    "PublicResultLookup": {
+      "title": "PublicResultLookup",
+      "description": "Exact-key published exam result lookup record without private contact details.",
+      "type": "object",
+      "properties": {
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "studentIdCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "studentDisplayName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "examName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "gpa": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["pass", "fail", "withheld"] },
+        "subjectsSummary": { "type": "string", "maxLength": 2000 },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rollNumber", "studentIdCode", "studentDisplayName", "examName", "className", "academicYear", "gpa", "grade", "status", "isPublished", "updatedAt"]
+    },
+    "ClassRoutine": {
+      "title": "ClassRoutine",
+      "description": "Published class schedule and routine document.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "scheduleTextEn": { "type": "string", "maxLength": 6000 },
+        "scheduleTextBn": { "type": "string", "maxLength": 6000 },
+        "pdfUrl": { "type": "string", "maxLength": 1000 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleBn", "className", "academicYear", "isPublished", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Campus photo or video gallery entry.",
+      "type": "object",
+      "properties": {
+        "mediaType": { "type": "string", "enum": ["photo", "video"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "captionEn": { "type": "string", "maxLength": 800 },
+        "captionBn": { "type": "string", "maxLength": 800 },
+        "category": { "type": "string", "enum": ["campus", "academic", "cultural", "sports", "ceremony"] },
+        "mediaUrl": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaType", "titleEn", "titleBn", "category", "mediaUrl", "isPublished", "createdAt", "updatedAt"]
+    },
+    "AcademicDocument": {
+      "title": "AcademicDocument",
+      "description": "Downloadable syllabus, academic calendar, prospectus, or official form.",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "enum": ["syllabus", "calendar", "prospectus", "form"] },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "className": { "type": "string", "maxLength": 60 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "descriptionEn": { "type": "string", "maxLength": 1500 },
+        "descriptionBn": { "type": "string", "maxLength": 1500 },
+        "fileUrl": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "titleEn", "titleBn", "academicYear", "fileUrl", "isPublished", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry submitted to administration.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "senderEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "senderPhone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "messageBody": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["unread", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "subject", "messageBody", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Institution-wide dynamic content and verified statistics managed by administrators.",
+      "type": "object",
+      "properties": {
+        "settingKey": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleEn": { "type": "string", "maxLength": 300 },
+        "titleBn": { "type": "string", "maxLength": 300 },
+        "subtitleEn": { "type": "string", "maxLength": 500 },
+        "subtitleBn": { "type": "string", "maxLength": 500 },
+        "bodyEn": { "type": "string", "maxLength": 15000 },
+        "bodyBn": { "type": "string", "maxLength": 15000 },
+        "eiin": { "type": "string", "maxLength": 40 },
+        "establishedYear": { "type": "string", "maxLength": 20 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "addressBn": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 160 },
+        "officeHoursEn": { "type": "string", "maxLength": 160 },
+        "officeHoursBn": { "type": "string", "maxLength": 160 },
+        "principalNameEn": { "type": "string", "maxLength": 160 },
+        "principalNameBn": { "type": "string", "maxLength": 160 },
+        "principalPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "statStudents": { "type": "string", "maxLength": 40 },
+        "statTeachers": { "type": "string", "maxLength": 40 },
+        "statDepartments": { "type": "string", "maxLength": 40 },
+        "statPassRate": { "type": "string", "maxLength": 40 },
+        "statsVerified": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["settingKey", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role records keyed by Firebase Auth UID."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Official bilingual school and college notices."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Faculty and leadership directory."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Private student enrollment records (Admin-only)."
+    },
+    "/admissionApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Submitted student admission applications (Public create, Admin read/manage)."
+    },
+    "/applicationTracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/ApplicationTracking" },
+      "description": "Non-PII application tracking status lookup keyed by tracking number."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Master exam results managed by administrators (Admin-only)."
+    },
+    "/resultLookup/{lookupId}": {
+      "schema": { "$ref": "#/entities/PublicResultLookup" },
+      "description": "Published exam result lookup keyed by composite exam+class+year+roll/studentId (get-only, no list)."
+    },
+    "/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/ClassRoutine" },
+      "description": "Class routines and schedules."
+    },
+    "/galleries/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Photo and video gallery entries."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/AcademicDocument" },
+      "description": "Syllabi, academic calendars, and downloadable forms."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages submitted by visitors (Public create, Admin read/manage)."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Editable institutional settings, homepage content, principal message, and verified statistics."
+    }
+  }
+}

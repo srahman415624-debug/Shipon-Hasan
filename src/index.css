@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-navy-950: #071527;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #102A43;
+  --color-navy-700: #1E3A5F;
+  --color-gold-600: #A17A14;
+  --color-gold-500: #C59B27;
+  --color-gold-400: #D9B44A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="bn"] {
+    font-family: var(--font-bn);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] .font-editorial {
+    font-family: var(--font-bn);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #C59B27;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

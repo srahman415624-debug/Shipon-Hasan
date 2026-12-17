@@ -1,0 +1,8 @@
+{
+  "name": "Remix Kashinath Alauddin Institutional Portal",
+  "description": "A professional, bilingual web platform for school administration, featuring secure admission, results, and notice management via Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
